@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Your Cart | THE ROGEX</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"><script src="{{ url_for('static', filename='script.js') }}" defer></script></head>
+<body>
+  <header class="topbar"><a class="logo" href="/">THE ROGEX</a><nav><a href="/">Shop</a><a class="cart-toggle" href="/cart" data-cart-open>Cart (<span id="cart-count">{{ count }}</span>)</a>{% if user_name %}<a href="/dashboard">Orders</a><a href="/logout">Logout</a>{% else %}<a href="/login">Login</a>{% endif %}</nav></header>
+  <main class="simple-page"><p class="eyebrow">YOUR ORDER</p><h1>Your cart</h1>
+    {% if items %}<form action="/cart" method="post" class="full-cart-form">
+      {% for item in items %}<div class="cart-row"><div><strong>{{ item.name }}</strong><span class="muted">Size {{ item.size }} · ₹{{ "%.0f"|format(item.price) }} each</span></div><label>Qty <input type="number" min="0" max="20" name="{{ item.key }}" value="{{ item.quantity }}"></label><strong>₹{{ "%.0f"|format(item.line_total) }}</strong><button class="text-button" formaction="/remove/{{ item.key }}" formmethod="post" formnovalidate>Remove</button></div>{% endfor %}
+      <button class="button button-light" type="submit">Update quantities</button></form>
+      <div class="cart-total"><span>Total</span><strong>₹{{ "%.0f"|format(total) }}</strong></div><a class="button button-dark" href="/checkout">Continue to checkout</a>
+    {% else %}<p>Your cart is empty.</p><a class="button button-dark" href="/">Shop collections</a>{% endif %}
+  </main>
+  <footer><span>THE ROGEX</span><span>Checkout is a local demo</span></footer>
+  {% include "cart_drawer.html" %}
+</body>
+</html>

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Order received | THE ROGEX</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <header class="topbar"><a class="logo" href="/">THE ROGEX</a><nav><a href="/">Shop</a></nav></header>
+  <main class="simple-page thanks"><p class="eyebrow">ORDER RECEIVED</p><h1>Thank you, {{ order.customer_name }}.</h1><p>Order #{{ order.id }}</p>
+    <ul>{% for item in items %}<li>{{ item.product_name }} · Size {{ item.size }} · Qty {{ item.quantity }}</li>{% endfor %}</ul>
+    <p>Total: <strong>₹{{ "%.0f"|format(order.total) }}</strong></p><p>No payment was taken.</p><a class="button button-dark" href="/">Continue shopping</a></main>
+  <footer><span>THE ROGEX</span><span>Local demo store</span></footer>
+</body>
+</html>
