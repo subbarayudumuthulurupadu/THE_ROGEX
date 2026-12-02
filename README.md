@@ -1,4 +1,4 @@
-# THE ROGEX — Local Storefront
+# THE ROGEX 
 
 A small editable VS Code project using Python, Flask, SQLite, HTML, CSS and plain JavaScript. The storefront has a Myntra-inspired horizontal category bar, wide product search, and Profile/Wishlist/Bag actions. The ten-piece catalog highlights premium-feel fabrics such as Supima-style combed cotton, French terry, mercerised pique, linen-cotton and loopback cotton; all demo prices remain under ₹1,000. T-Shirts, Hoodies and Bottoms include S/M/L/XL sizing, colour selection, a slide-out cart and checkout. Customer accounts include profile editing, saved addresses, password changes, wishlist and a live-updating private orders dashboard. Admins can review all orders and update fulfilment status, payment status and tracking codes.
 
